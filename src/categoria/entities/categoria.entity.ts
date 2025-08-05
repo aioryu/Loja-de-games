@@ -9,7 +9,10 @@ export class Categoria {
 
   @IsNotEmpty()
   @Column({ length: 255, nullable: false })
-  descricao: string;
+  descricao: string;  
+
+   @Column({ length: 255, nullable: false })
+  genero: string;
 
   @OneToMany(() => Produto, (produto) => produto.categoria)
   produto: Produto[];

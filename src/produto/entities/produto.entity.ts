@@ -11,29 +11,25 @@ import { Categoria } from '../../categoria/entities/categoria.entity';
 
 @Entity({ name: 'tb_produtos' })
 export class Produto {
-  @PrimaryGeneratedColumn()
+   @PrimaryGeneratedColumn()
   id: number;
 
   @IsNotEmpty()
   @Column({ length: 100, nullable: false })
   nome: string;
 
-  @IsNumber()
-  @Column('decimal', { precision: 10, scale: 2, nullable: false })
+  @IsNotEmpty()
+  @Column({ nullable: false, type: 'decimal', precision: 19, scale: 2 })
   preco: number;
 
-  @IsDate()
-  @Type(() => Date)
-  @Column({ type: 'date', nullable: true })
-  validade: Date;
+  @Column({ type: 'int', default: 10 })
+  estoque: number;
 
-  @IsBoolean()
-  @Column({ default: true })
-  disponibilidade: boolean;
+  @Column({ length: 255, nullable: false })
+  descricao: string;
 
   @ManyToOne(() => Categoria, (categoria) => categoria.produto, {
     onDelete: 'CASCADE',
   })
-  @JoinColumn({ name: 'categoria_id' })
   categoria: Categoria;
 }

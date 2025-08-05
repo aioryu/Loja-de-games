@@ -18,10 +18,10 @@ export class ProdutoController {
         return this.produtoService.findById(id);
     }
 
-    @Get('/recomendados/saudaveis')
-    @HttpCode(HttpStatus.OK)
-    recomendarProdutosSaudaveis(): Promise<Produto[]> {
-        return this.produtoService.recomendarProdutosSaudaveis();
+      @Get('/nome/:nome')
+  @HttpCode(HttpStatus.OK)
+  findByAllNome(@Param('nome') nome: string): Promise<Produto[]> {
+    return this.produtoService.findAllByNome(nome);
     }
 
     @Post()
